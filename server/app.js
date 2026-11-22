@@ -23,13 +23,7 @@ app.use(express.static(clientBuildPath));
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
-      imgSrc: [
-        "'self'",
-        "data:",
-        "https://www.imdb.com",
-        "https://upload.wikimedia.org",
-        "https://m.media-amazon.com",
-      ],
+      imgSrc: ["'self'", "data:", "https:"],
     },
   },
 }));

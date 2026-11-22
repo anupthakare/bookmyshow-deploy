@@ -20,7 +20,15 @@ const PORT = process.env.PORT || 8082;
 const app = express();
 const clientBuildPath=path.join(__dirname,"../client/build");
 app.use(express.static(clientBuildPath));
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      imgSrc: ["'self'", "data:", "https://media.gettyimages.com"],
+      imgSrc: ["'self'", "data:", "https://upload.wikimedia.org"],
+      imgSrc: ["'self'", "data:", "https://m.media-amazon.com"]
+    },
+  },
+}));
 
 // app.use(
 //     helmet.contentSecurityPolicy({

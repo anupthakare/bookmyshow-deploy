@@ -20,11 +20,6 @@ const PORT = process.env.PORT || 8082;
 const app = express();
 const clientBuildPath=path.join(__dirname,"../client/build");
 app.use(express.static(clientBuildPath));
-app.get('*', (req, res) => {
-    res.sendFile(path.join(clientBuildPath, 'index.html'));
-});
-
-
 app.use(helmet());
 
 // app.use(
@@ -64,6 +59,9 @@ app.use('/api/show',showRoute);
 app.use('/api/theatre', theatreRoute);
 app.use('/api/booking', bookingRoute);
 
+app.get('*', (req, res) => {
+    res.sendFile(path.join(clientBuildPath, 'index.html'));
+});
 app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`);
 })

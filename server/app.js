@@ -1,6 +1,7 @@
 
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const rateLimit = require('express-rate-limit');
 const helmet = require("helmet");
@@ -15,9 +16,14 @@ const bookingRoute = require('./routes/bookingRoutes');
 
 //connect to the database
 connectDB(process.env.DB_URL);
-
-const app = express();
 const PORT = process.env.PORT || 8082;
+const app = express();
+const clientBuildPath=path.join(__dirname,"../client/build");
+app.use(express.static(clientBuildPath));
+app.get('*', (req, res) => {
+    res.sendFile(path.join(clientBuildPath, 'index.html'));
+});
+
 
 app.use(helmet());
 
@@ -57,6 +63,7 @@ app.use('/api/movie', movieRoute);
 app.use('/api/show',showRoute);
 app.use('/api/theatre', theatreRoute);
 app.use('/api/booking', bookingRoute);
+
 app.listen(PORT,()=>{
     console.log(`Server is running on port ${PORT}`);
 })

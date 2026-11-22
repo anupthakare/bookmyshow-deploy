@@ -26,7 +26,7 @@ app.use(helmet({
       imgSrc: [
         "'self'",
         "data:",
-        "https://media.gettyimages.com",
+        "https://www.imdb.com",
         "https://upload.wikimedia.org",
         "https://m.media-amazon.com",
       ],

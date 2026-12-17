@@ -1,4 +1,4 @@
-# BookMyShow Deploy
+# BookMyShow Onrender Deployment 
 
 Production deployment repository for the **BookMyShow Capstone** full-stack movie ticket booking platform. This repository packages the compiled React 18 production build (`client/build`) alongside the Node.js and Express.js backend so the entire application runs as a **single Render Web Service** on a unified origin.
 

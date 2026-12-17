@@ -19,7 +19,7 @@ connectDB(process.env.DB_URL);
 const PORT = process.env.PORT || 8082;
 const app = express();
 const clientBuildPath=path.join(__dirname,"../client/build");
-app.use(express.static(clientBuildPath));
+
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
@@ -27,7 +27,7 @@ app.use(helmet({
     },
   },
 }));
-
+app.use(express.static(clientBuildPath));
 // app.use(
 //     helmet.contentSecurityPolicy({
 //         directives:{

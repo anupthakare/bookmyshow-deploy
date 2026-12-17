@@ -24,6 +24,9 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       imgSrc: ["'self'", "data:", "https:"],
+      scriptSrc: ["'self'", "https://checkout.stripe.com"],
+      frameSrc: ["'self'", "https://checkout.stripe.com"],
+      scriptSrcAttr: ["'unsafe-inline'"]
     },
   },
 }));

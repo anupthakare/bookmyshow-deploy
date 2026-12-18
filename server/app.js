@@ -24,10 +24,24 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       imgSrc: ["'self'", "data:", "https:"],
-      scriptSrc: ["'self'", "https://checkout.stripe.com"],
-      frameSrc: ["'self'", "https://checkout.stripe.com"],
-      scriptSrcAttr: ["'unsafe-inline'"]
-    },
+      scriptSrc: [
+        "'self'",
+        "https://checkout.stripe.com",
+        "https://js.stripe.com",
+      ],
+      frameSrc: [
+        "'self'",
+        "https://checkout.stripe.com",
+        "https://js.stripe.com",
+        "https://hooks.stripe.com",
+      ],
+      connectSrc: [
+        "'self'",
+        "https://api.stripe.com",
+        "https://checkout.stripe.com",
+      ],
+      scriptSrcAttr: ["'unsafe-inline'"],
+    }
   },
 }));
 app.use(express.static(clientBuildPath));
